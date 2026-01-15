@@ -1,0 +1,76 @@
+{% load static %}
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>madaar — Upload PDF</title>
+  <link rel="stylesheet" href="{% static 'assets/styles.css' %}" />
+
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <h1>madaar</h1>
+        <p> Upload PDF</p>
+      </div>
+
+      <div class="headerActions">
+        <button id="themeToggle" class="themeBtn" type="button">☀️ لايت</button>
+        <div class="badges">
+          <span class="badge">Upload</span>
+          <span class="badge">PDF</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stepper">
+      <div class="step done">
+        <span>1) Login</span>
+        <span class="dot"></span>
+      </div>
+      <div class="step active">
+        <span>2) Upload PDF</span>
+        <span class="dot"></span>
+      </div>
+      <div class="step">
+        <span>3) Chat</span>
+        <span class="dot"></span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>رفع الملف</h2>
+        <p>اختار PDF ثم اضغط Upload. بعد نجاح الرفع هنحولك للشات.</p>
+
+        <label for="pdfFile">PDF file</label>
+        <input id="pdfFile" type="file" accept="application/pdf" />
+
+        <div class="spacer"></div>
+        <button id="btnUpload" class="primary">Upload</button>
+
+        
+
+        <div class="spacer"></div>
+        <div id="uploadStatus" class="notice">Status: -</div>
+
+        <div class="spacer"></div>
+        <button id="btnBack" class="danger" title="يرجع لصفحة اللوجين">Back to Login</button>
+      </div>
+
+      <div class="card">
+        <h2>Logs</h2>
+
+        <textarea id="log" class="logs" readonly></textarea>
+
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="{% static 'assets/upload.js' %}"></script>
+
+</body>
+</html>

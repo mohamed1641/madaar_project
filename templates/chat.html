@@ -1,0 +1,84 @@
+{% load static %}
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>madaar — Chat</title>
+  <link rel="stylesheet" href="{% static 'assets/styles.css' %}" />
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <h1>madaar</h1>
+        <p>Chat  WebSocket (Streaming)</p>
+      </div>
+
+      <div class="headerActions">
+        <button id="themeToggle" class="themeBtn" type="button">☀️ لايت</button>
+        <div class="badges">
+          <span class="badge">WebSocket</span>
+          <span class="badge">Streaming</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stepper">
+      <div class="step done">
+        <span>1) Login</span>
+        <span class="dot"></span>
+      </div>
+      <div class="step done">
+        <span>2) Upload PDF</span>
+        <span class="dot"></span>
+      </div>
+      <div class="step active">
+        <span>3) Chat</span>
+        <span class="dot"></span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>اتصال WebSocket</h2>
+        <p>اتصل ثم اكتب سؤال. الاتصال المتوقع: 
+
+        <div class="row">
+          <button id="btnConnect" class="primary">Connect</button>
+          <button id="btnDisconnect" class="danger">Disconnect</button>
+        </div>
+
+        <div class="spacer"></div>
+        <div id="wsStatus" class="notice">WS: disconnected</div>
+
+        <div class="spacer"></div>
+        <label for="question">Question</label>
+        <input id="question" placeholder="اكتب سؤالك هنا..." />
+
+        <div class="spacer"></div>
+        <button id="btnSend" class="secondary">Send</button>
+
+        <div class="spacer"></div>
+        <label for="answer">Answer (streaming)</label>
+        <textarea id="answer" class="chat-box" readonly placeholder="الرد هيظهر هنا..."></textarea>
+
+        <div class="spacer"></div>
+        <button id="btnRestart" title="يرجع لرفع PDF">Upload another PDF</button>
+      </div>
+
+      <div class="card">
+        <h2>Logs</h2>
+        <p>رسائل للتشخيص.</p>
+        <textarea id="log" class="logs" readonly></textarea>
+        <div class="footer">
+          لو WS اتقفل فورًا، ده طبيعي لو مش authenticated 
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="{% static 'assets/chat.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+{% load static %}
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>madaar — Login</title>
+  <link rel="stylesheet" href="{% static 'assets/styles.css' %}" />
+</head>
+<body>
+  <div class="container">
+    <!-- ===== Header ===== -->
+    <div class="header">
+      <div class="brand">
+        <!-- Company name (instead of logo) -->
+        <h1>madaar</h1>
+        <p> login </p>
+      </div>
+
+      <div class="headerActions">
+        <button id="themeToggle" class="themeBtn" type="button">☀️ لايت</button>
+        <div class="badges">
+          <span class="badge">Login</span>
+          <span class="badge">MVP</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Stepper ===== -->
+    <div class="stepper">
+      <div class="step active">
+        <span>1) Login</span>
+        <span class="dot"></span>
+      </div>
+      <div class="step">
+        <span>2) Upload PDF</span>
+        <span class="dot"></span>
+      </div>
+      <div class="step">
+        <span>3) Chat</span>
+        <span class="dot"></span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- ===== Auth card ===== -->
+      <div class="card">
+        <h2>تسجيل الدخول</h2>
+        <p>اكتب بياناتك ثم اضغط Login.</p>
+
+        <label for="loginUsername">Username</label>
+        <input id="loginUsername" autocomplete="username" placeholder="username" />
+
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" placeholder="password" />
+
+        <div class="spacer"></div>
+        <button id="btnLogin" class="primary">Login</button>
+
+
+        <div class="spacer"></div>
+        <div id="authStatus" class="notice">Status: -</div>
+      </div>
+
+      <!-- ===== Info card ===== -->
+      <div class="card">
+        <h2>ملاحظات</h2>
+        <p>
+          - بعد الـLogin الناجح هنخزن <strong>JWT Access Token</strong> في المتصفح (LocalStorage) للـMVP.
+          <br/>- بعدها هننقلك تلقائيًا لصفحة رفع الـPDF.
+        </p>
+
+
+
+        <div class="footer">
+          © madaar — MVP Frontend (3 pages)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS (Minimal) -->
+  <script type="module" src="{% static 'assets/auth.js' %}"></script>
+
+</body>
+</html>

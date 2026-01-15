@@ -1,0 +1,19 @@
+# env
+.env
+
+# virtualenv
+.venv/
+
+# local RAG artifacts
+data/
+
+# sqlite DB
+*.sqlite3
+
+# python cache
+__pycache__/
+*.pyc
+
+# logs
+*.log
+logging
